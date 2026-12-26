@@ -1,0 +1,55 @@
+{
+  "start": {
+    "workload": "tickets.list",
+    "rate": 10,
+    "durationSeconds": 180
+  },
+  "accepted": {
+    "runId": "r1"
+  },
+  "command": {
+    "runId": "r1",
+    "workload": "tickets.list",
+    "rate": 10,
+    "deadline": "2026-12-25T12:03:00Z",
+    "requestTimeoutMs": 2000,
+    "maxInFlight": 32
+  },
+  "sample": {
+    "seq": 1,
+    "elapsedMs": 1000,
+    "success": 10,
+    "errors": 0,
+    "timeouts": 0,
+    "throughput": 10,
+    "p50Ms": 12,
+    "p95Ms": 24,
+    "p99Ms": 24,
+    "skipped": 0,
+    "byReplica": {
+      "p1": 5,
+      "p2": 5
+    },
+    "firstSuccessAt": "2026-12-25T12:00:00.014Z",
+    "lastSuccessAt": "2026-12-25T12:00:00.923Z"
+  },
+  "summary": {
+    "elapsedMs": 180000,
+    "success": 1795,
+    "errors": 4,
+    "timeouts": 1,
+    "throughput": 10,
+    "p50Ms": 13,
+    "p95Ms": 26,
+    "p99Ms": 70,
+    "skipped": 0
+  },
+  "spikeCommand": {
+    "runId": "r1",
+    "workload": "tickets.list",
+    "rate": 50,
+    "deadline": "2026-12-25T12:03:00Z",
+    "requestTimeoutMs": 2000,
+    "maxInFlight": 32
+  }
+}

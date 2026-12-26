@@ -1,0 +1,23 @@
+{
+  "workers": {"w1": "127.0.0.1"},
+  "catalog": {
+    "clusterId": "local-demo",
+    "generation": 1,
+    "services": [
+      {
+        "id": "echo",
+        "revision": 1,
+        "image": "echo-v1",
+        "replicas": 2,
+        "port": 8080,
+        "cpuMilli": 200,
+        "memoryMiB": 64,
+        "readinessPath": "/readyz"
+      }
+    ],
+    "placements": [
+      {"slot":"echo-1","workerId":"w1","serviceId":"echo","replicaId":"p1"},
+      {"slot":"echo-2","workerId":"w1","serviceId":"echo","replicaId":"p2"}
+    ]
+  }
+}

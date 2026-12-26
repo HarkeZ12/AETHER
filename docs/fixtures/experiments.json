@@ -1,0 +1,50 @@
+{
+  "requests": [
+    {
+      "action": "stopWorker",
+      "target": "w1",
+      "durationSeconds": 20
+    },
+    {
+      "action": "stopLeader",
+      "target": "current",
+      "durationSeconds": 20
+    },
+    {
+      "action": "isolateVoter",
+      "target": 1,
+      "durationSeconds": 20
+    },
+    {
+      "action": "delayLink",
+      "target": "link12",
+      "durationSeconds": 20,
+      "delayMs": 150
+    },
+    {
+      "action": "cpuPressure",
+      "target": "w2",
+      "durationSeconds": 20,
+      "percent": 50
+    },
+    {
+      "action": "memoryPressure",
+      "target": "w2",
+      "durationSeconds": 20,
+      "percent": 35
+    },
+    {
+      "action": "trafficSpike",
+      "target": "r1",
+      "durationSeconds": 20,
+      "rate": 50
+    }
+  ],
+  "accepted": {
+    "experimentId": "e1",
+    "action": "stopWorker",
+    "target": "w1",
+    "state": "active",
+    "deadline": "2026-12-25T12:00:21Z"
+  }
+}

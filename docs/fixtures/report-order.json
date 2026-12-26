@@ -1,0 +1,78 @@
+{
+  "path": "/internal/v1/workers/w1/report",
+  "activeBootId": "b1",
+  "lastSeq": 2,
+  "retiredBootIds": [
+    "b0"
+  ],
+  "cases": [
+    {
+      "name": "oldSequence",
+      "request": {
+        "bootId": "b1",
+        "seq": 1,
+        "capacity": {
+          "cpuMilli": 1000,
+          "memoryMiB": 512
+        },
+        "acceptedGeneration": 7,
+        "replicas": [
+          {
+            "replicaId": "p1",
+            "instanceId": "i1",
+            "state": "running",
+            "ready": true,
+            "hostPort": 22001,
+            "restarts": 0,
+            "lastExit": null
+          }
+        ],
+        "clusterId": "lab-01",
+        "vmBootId": "vm1",
+        "conflict": null
+      },
+      "status": 409,
+      "error": {
+        "code": "STALE_REPORT",
+        "message": "Report superseded",
+        "retryable": false
+      },
+      "refreshLiveness": false,
+      "quarantine": false
+    },
+    {
+      "name": "retiredBoot",
+      "request": {
+        "bootId": "b0",
+        "seq": 99,
+        "capacity": {
+          "cpuMilli": 1000,
+          "memoryMiB": 512
+        },
+        "acceptedGeneration": 7,
+        "replicas": [
+          {
+            "replicaId": "p1",
+            "instanceId": "i1",
+            "state": "running",
+            "ready": true,
+            "hostPort": 22001,
+            "restarts": 0,
+            "lastExit": null
+          }
+        ],
+        "clusterId": "lab-01",
+        "vmBootId": "vm1",
+        "conflict": null
+      },
+      "status": 409,
+      "error": {
+        "code": "STALE_REPORT",
+        "message": "Report superseded",
+        "retryable": false
+      },
+      "refreshLiveness": false,
+      "quarantine": false
+    }
+  ]
+}

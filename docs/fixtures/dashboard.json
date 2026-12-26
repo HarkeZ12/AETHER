@@ -1,0 +1,77 @@
+{
+  "streamId": "s1",
+  "cursor": 40,
+  "at": "2026-12-25T12:00:00Z",
+  "leader": 2,
+  "term": 5,
+  "quorum": true,
+  "generation": 7,
+  "workers": [
+    {
+      "workerId": "w1",
+      "voterId": 1,
+      "health": "ready",
+      "replicas": [
+        {
+          "replicaId": "p1",
+          "instanceId": "i1",
+          "state": "running",
+          "ready": true,
+          "hostPort": 22001,
+          "restarts": 0,
+          "lastExit": null
+        }
+      ],
+      "conflict": null
+    },
+    {
+      "workerId": "w2",
+      "voterId": 2,
+      "health": "ready",
+      "replicas": [
+        {
+          "replicaId": "p2",
+          "instanceId": "i2",
+          "state": "running",
+          "ready": true,
+          "hostPort": 22001,
+          "restarts": 0,
+          "lastExit": null
+        }
+      ],
+      "conflict": null
+    },
+    {
+      "workerId": "w3",
+      "voterId": 3,
+      "health": "ready",
+      "replicas": [],
+      "conflict": null
+    }
+  ],
+  "services": [
+    {
+      "id": "tickets",
+      "desired": 2,
+      "running": 2,
+      "ready": 2,
+      "placements": [
+        {
+          "slot": "tickets-1",
+          "serviceId": "tickets",
+          "workerId": "w1",
+          "replicaId": "p1"
+        },
+        {
+          "slot": "tickets-2",
+          "serviceId": "tickets",
+          "workerId": "w2",
+          "replicaId": "p2"
+        }
+      ]
+    }
+  ],
+  "runId": "r1",
+  "experimentId": null,
+  "clusterId": "lab-01"
+}

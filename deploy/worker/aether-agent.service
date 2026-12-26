@@ -1,0 +1,21 @@
+[Unit]
+Description=AETHER node agent
+After=network-online.target
+Wants=network-online.target
+# Never give up. By default, a few quick failures, such as a certificate that is
+# not there yet, would leave the worker without an agent for good.
+StartLimitIntervalSec=0
+
+[Service]
+# Contains AGENT_ARGS, for example:
+# AGENT_ARGS=--controller https://10.97.0.1:8443 --cert /etc/aether/worker.pem --key /etc/aether/worker.key --ca /etc/aether/ca.pem --database 10.97.0.1:5432 --proxy 10.97.0.1
+EnvironmentFile=/etc/aether/agent.env
+ExecStart=/usr/local/bin/aether agent $AGENT_ARGS
+Restart=always
+RestartSec=1
+# Stop only the agent. The replicas' supervisors keep running and the next agent
+# takes them over.
+KillMode=process
+
+[Install]
+WantedBy=multi-user.target

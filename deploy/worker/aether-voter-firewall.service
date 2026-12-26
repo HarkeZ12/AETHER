@@ -1,0 +1,13 @@
+[Unit]
+Description=AETHER voter firewall
+# Before any address is reachable, and no voter without it.
+Before=network-pre.target aether-voter@1.service aether-voter@2.service aether-voter@3.service
+Wants=network-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /etc/aether/voter.nft
+
+[Install]
+WantedBy=multi-user.target

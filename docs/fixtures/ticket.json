@@ -1,0 +1,67 @@
+{
+  "path": "/demo/api/tickets",
+  "method": "POST",
+  "idempotencyKey": "op-1",
+  "body": {
+    "title": "Replace a worker"
+  },
+  "attempts": [
+    {
+      "requestId": "req1",
+      "outcome": "timeout",
+      "status": null
+    },
+    {
+      "requestId": "req2",
+      "outcome": "success",
+      "status": 201,
+      "body": {
+        "id": "t1",
+        "title": "Replace a worker",
+        "status": "open"
+      }
+    }
+  ],
+  "expectedRows": 1,
+  "session": [
+    {
+      "method": "GET",
+      "path": "/demo/api/me",
+      "status": 200,
+      "body": {
+        "username": "guest"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/demo/api/logout",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/demo/api/me",
+      "status": 401
+    }
+  ],
+  "patchScope": {
+    "method": "PATCH",
+    "key": "op-2",
+    "cases": [
+      {
+        "path": "/api/tickets/t1",
+        "status": "closed",
+        "http": 200
+      },
+      {
+        "path": "/api/tickets/t1",
+        "status": "open",
+        "http": 409
+      },
+      {
+        "path": "/api/tickets/t2",
+        "status": "open",
+        "http": 200
+      }
+    ]
+  }
+}

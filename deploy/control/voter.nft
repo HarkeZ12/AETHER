@@ -1,0 +1,10 @@
+# Disposable worker VM only. Match addresses and ports to voters.json.
+# Unrelated ports remain under the existing VM firewall policy.
+table inet aether_voter {
+    chain guard {
+        type filter hook input priority -10; policy accept;
+        ip saddr 10.50.0.1 tcp dport 8000 accept
+        ip saddr { 10.50.0.11, 10.50.0.12, 10.50.0.13 } tcp dport 9000 accept
+        tcp dport { 8000, 9000 } drop
+    }
+}

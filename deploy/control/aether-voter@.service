@@ -1,0 +1,20 @@
+[Unit]
+Description=AETHER lab voter %i
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+DynamicUser=yes
+StateDirectory=aether-voter-%i
+ExecStart=/usr/local/bin/aether-voter -inventory /etc/aether/voters.json -id %i -data /var/lib/aether-voter-%i
+Restart=on-failure
+RestartSec=2s
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

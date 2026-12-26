@@ -1,0 +1,76 @@
+{
+  "streamId": "s1",
+  "after": 40,
+  "events": [
+    {
+      "seq": 41,
+      "at": "2026-12-25T12:00:01Z",
+      "type": "experiment.started",
+      "target": "w1",
+      "runId": "r1",
+      "experimentId": "e1"
+    },
+    {
+      "seq": 42,
+      "at": "2026-12-25T12:00:01.001Z",
+      "type": "traffic.sample",
+      "target": null,
+      "runId": "r1",
+      "experimentId": "e1",
+      "payload": {
+        "seq": 1,
+        "elapsedMs": 1000,
+        "success": 10,
+        "errors": 0,
+        "timeouts": 0,
+        "throughput": 10,
+        "p50Ms": 12,
+        "p95Ms": 24,
+        "p99Ms": 24,
+        "skipped": 0,
+        "byReplica": {
+          "p1": 5,
+          "p2": 5
+        },
+        "firstSuccessAt": "2026-12-25T12:00:00.014Z",
+        "lastSuccessAt": "2026-12-25T12:00:00.923Z"
+      }
+    }
+  ],
+  "runAfterRefresh": {
+    "runId": "r1",
+    "state": "running",
+    "samples": [
+      {
+        "seq": 1,
+        "elapsedMs": 1000,
+        "success": 10,
+        "errors": 0,
+        "timeouts": 0,
+        "throughput": 10,
+        "p50Ms": 12,
+        "p95Ms": 24,
+        "p99Ms": 24,
+        "skipped": 0,
+        "byReplica": {
+          "p1": 5,
+          "p2": 5
+        },
+        "firstSuccessAt": "2026-12-25T12:00:00.014Z",
+        "lastSuccessAt": "2026-12-25T12:00:00.923Z"
+      }
+    ],
+    "timeline": [
+      {
+        "seq": 41,
+        "at": "2026-12-25T12:00:01Z",
+        "type": "experiment.started",
+        "target": "w1",
+        "runId": "r1",
+        "experimentId": "e1",
+        "streamId": "s1"
+      }
+    ],
+    "summary": null
+  }
+}

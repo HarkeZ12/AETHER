@@ -1,0 +1,319 @@
+{
+  "initialState": "worker.json exchange 2, independent cases",
+  "cases": [
+    {
+      "name": "failedStart",
+      "request": {
+        "bootId": "b1",
+        "seq": 3,
+        "capacity": {
+          "cpuMilli": 1000,
+          "memoryMiB": 512
+        },
+        "acceptedGeneration": 7,
+        "replicas": [
+          {
+            "replicaId": "p1",
+            "instanceId": null,
+            "state": "backoff",
+            "ready": false,
+            "hostPort": 22001,
+            "restarts": 0,
+            "lastExit": {
+              "reason": "imageMissing",
+              "exitCode": null,
+              "at": "2026-12-25T12:00:01Z"
+            }
+          }
+        ],
+        "clusterId": "lab-01",
+        "vmBootId": "vm1",
+        "conflict": null
+      },
+      "response": {
+        "generation": 7,
+        "assignments": [
+          {
+            "slot": "tickets-1",
+            "replicaId": "p1",
+            "service": {
+              "id": "tickets",
+              "revision": 1,
+              "image": "tickets-v1",
+              "replicas": 2,
+              "port": 8080,
+              "cpuMilli": 500,
+              "memoryMiB": 256,
+              "readinessPath": "/readyz"
+            }
+          }
+        ],
+        "clusterId": "lab-01"
+      },
+      "expected": "retry-with-backoff"
+    },
+    {
+      "name": "oomKilled",
+      "request": {
+        "bootId": "b1",
+        "seq": 3,
+        "capacity": {
+          "cpuMilli": 1000,
+          "memoryMiB": 512
+        },
+        "acceptedGeneration": 7,
+        "replicas": [
+          {
+            "replicaId": "p1",
+            "instanceId": "i1",
+            "state": "backoff",
+            "ready": false,
+            "hostPort": 22001,
+            "restarts": 0,
+            "lastExit": {
+              "reason": "oomKilled",
+              "exitCode": 137,
+              "at": "2026-12-25T12:00:01Z"
+            }
+          }
+        ],
+        "clusterId": "lab-01",
+        "vmBootId": "vm1",
+        "conflict": null
+      },
+      "response": {
+        "generation": 7,
+        "assignments": [
+          {
+            "slot": "tickets-1",
+            "replicaId": "p1",
+            "service": {
+              "id": "tickets",
+              "revision": 1,
+              "image": "tickets-v1",
+              "replicas": 2,
+              "port": 8080,
+              "cpuMilli": 500,
+              "memoryMiB": 256,
+              "readinessPath": "/readyz"
+            }
+          }
+        ],
+        "clusterId": "lab-01"
+      },
+      "expected": "retry-with-backoff"
+    },
+    {
+      "name": "agentRestart",
+      "request": {
+        "bootId": "b2",
+        "seq": 1,
+        "capacity": {
+          "cpuMilli": 1000,
+          "memoryMiB": 512
+        },
+        "acceptedGeneration": 7,
+        "replicas": [
+          {
+            "replicaId": "p1",
+            "instanceId": "i1",
+            "state": "running",
+            "ready": true,
+            "hostPort": 22001,
+            "restarts": 0,
+            "lastExit": null
+          }
+        ],
+        "clusterId": "lab-01",
+        "vmBootId": "vm1",
+        "conflict": null
+      },
+      "response": {
+        "generation": 7,
+        "assignments": [
+          {
+            "slot": "tickets-1",
+            "replicaId": "p1",
+            "service": {
+              "id": "tickets",
+              "revision": 1,
+              "image": "tickets-v1",
+              "replicas": 2,
+              "port": 8080,
+              "cpuMilli": 500,
+              "memoryMiB": 256,
+              "readinessPath": "/readyz"
+            }
+          }
+        ],
+        "clusterId": "lab-01"
+      },
+      "expected": "adopt-i1"
+    },
+    {
+      "name": "vmRebootAfterMove",
+      "request": {
+        "bootId": "b2",
+        "seq": 1,
+        "capacity": {
+          "cpuMilli": 1000,
+          "memoryMiB": 512
+        },
+        "acceptedGeneration": 7,
+        "replicas": [],
+        "clusterId": "lab-01",
+        "vmBootId": "vm2",
+        "conflict": null
+      },
+      "response": {
+        "generation": 8,
+        "assignments": [],
+        "clusterId": "lab-01"
+      },
+      "expected": "remain-empty"
+    },
+    {
+      "name": "generationConflict",
+      "request": {
+        "bootId": "b1",
+        "seq": 3,
+        "capacity": {
+          "cpuMilli": 1000,
+          "memoryMiB": 512
+        },
+        "acceptedGeneration": 7,
+        "replicas": [
+          {
+            "replicaId": "p1",
+            "instanceId": "i1",
+            "state": "running",
+            "ready": true,
+            "hostPort": 22001,
+            "restarts": 0,
+            "lastExit": null
+          }
+        ],
+        "clusterId": "lab-01",
+        "vmBootId": "vm1",
+        "conflict": null
+      },
+      "response": {
+        "generation": 7,
+        "assignments": [],
+        "clusterId": "lab-01"
+      },
+      "expected": "quarantine",
+      "nextRequest": {
+        "bootId": "b1",
+        "seq": 4,
+        "capacity": {
+          "cpuMilli": 1000,
+          "memoryMiB": 512
+        },
+        "acceptedGeneration": 7,
+        "replicas": [
+          {
+            "replicaId": "p1",
+            "instanceId": "i1",
+            "state": "running",
+            "ready": true,
+            "hostPort": 22001,
+            "restarts": 0,
+            "lastExit": null
+          }
+        ],
+        "clusterId": "lab-01",
+        "vmBootId": "vm1",
+        "conflict": {
+          "clusterId": "lab-01",
+          "generation": 7
+        }
+      },
+      "nextStatus": 409,
+      "nextError": {
+        "code": "ASSIGNMENT_CONFLICT",
+        "message": "Worker requires review",
+        "retryable": false
+      }
+    },
+    {
+      "name": "clusterMismatch",
+      "request": {
+        "bootId": "b1",
+        "seq": 3,
+        "capacity": {
+          "cpuMilli": 1000,
+          "memoryMiB": 512
+        },
+        "acceptedGeneration": 7,
+        "replicas": [
+          {
+            "replicaId": "p1",
+            "instanceId": "i1",
+            "state": "running",
+            "ready": true,
+            "hostPort": 22001,
+            "restarts": 0,
+            "lastExit": null
+          }
+        ],
+        "clusterId": "lab-01",
+        "vmBootId": "vm1",
+        "conflict": null
+      },
+      "response": {
+        "generation": 1,
+        "assignments": [
+          {
+            "slot": "tickets-1",
+            "replicaId": "p1",
+            "service": {
+              "id": "tickets",
+              "revision": 1,
+              "image": "tickets-v1",
+              "replicas": 2,
+              "port": 8080,
+              "cpuMilli": 500,
+              "memoryMiB": 256,
+              "readinessPath": "/readyz"
+            }
+          }
+        ],
+        "clusterId": "lab-02"
+      },
+      "expected": "quarantine",
+      "nextRequest": {
+        "bootId": "b1",
+        "seq": 4,
+        "capacity": {
+          "cpuMilli": 1000,
+          "memoryMiB": 512
+        },
+        "acceptedGeneration": 7,
+        "replicas": [
+          {
+            "replicaId": "p1",
+            "instanceId": "i1",
+            "state": "running",
+            "ready": true,
+            "hostPort": 22001,
+            "restarts": 0,
+            "lastExit": null
+          }
+        ],
+        "clusterId": "lab-01",
+        "vmBootId": "vm1",
+        "conflict": {
+          "clusterId": "lab-02",
+          "generation": 1
+        }
+      },
+      "nextStatus": 409,
+      "nextError": {
+        "code": "ASSIGNMENT_CONFLICT",
+        "message": "Worker requires review",
+        "retryable": false
+      }
+    }
+  ]
+}

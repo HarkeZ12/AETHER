@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AETHER</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 32'><path fill='%23a999ff' d='M0 30 16 2h5L5 30zM10 30l12-21 4 7-8 14zM22 30l6-11 7 11z'/></svg>" />
+  <link rel="preload" href="./fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <section id="login-section" class="login" hidden>
+      <form id="login-form">
+        <h1><svg aria-hidden="true" class="logo" viewBox="0 0 36 32"><path fill="#a999ff" d="M0 30 16 2h5L5 30zM10 30l12-21 4 7-8 14z"/><path fill="#e0daff" d="M22 30l6-11 7 11z"/></svg>AETHER</h1>
+        <p>Three servers, one app. Break a server and watch the app stay up.</p>
+        <label for="invite-token">Invitation code</label>
+        <div class="login-row">
+          <input id="invite-token" autocomplete="off" spellcheck="false" required />
+          <button class="button primary" type="submit">Open</button>
+        </div>
+        <p id="login-error" class="problem" role="alert"></p>
+      </form>
+    </section>
+
+    <main id="main-section" hidden>
+      <header class="top">
+        <span class="name"><svg aria-hidden="true" class="logo" viewBox="0 0 36 32"><path fill="#a999ff" d="M0 30 16 2h5L5 30zM10 30l12-21 4 7-8 14z"/><path fill="#e0daff" d="M22 30l6-11 7 11z"/></svg>AETHER</span>
+        <nav>
+          <span id="preview" hidden>Read-only preview</span>
+          <a id="switch-preview" class="quiet" hidden></a>
+          <a id="open-app" class="quiet" href="/demo/" target="_blank" rel="noopener">Open app <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M14 4h6v6m0-6L9 15M10 5H4v15h15v-6"/></svg></a>
+          <button id="details-btn" class="quiet" type="button" aria-expanded="false" aria-controls="details"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M7 4v6h4V4zM13 14v6h4v-6z"/></svg>Details</button>
+          <button id="signout-btn" class="quiet" type="button">Sign out</button>
+        </nav>
+      </header>
+
+      <section class="story">
+        <div class="health" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M4 12l5 5L20 6"/></svg></div>
+        <div aria-live="polite">
+          <h1 id="story-title"></h1>
+          <p id="story-text"></p>
+        </div>
+        <div class="actions">
+          <button id="traffic-btn" class="button primary" type="button"></button>
+          <button id="repair-btn" class="button primary" type="button">Repair now</button>
+        </div>
+      </section>
+
+      <section class="scene" aria-label="Servers">
+        <div class="users">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 12h5l3-9 4 18 2-9h4"/></svg><span id="users-text"></span>
+        </div>
+        <div id="servers" class="servers"></div>
+      </section>
+
+      <div class="tools">
+        <section class="traffic" aria-label="Requests per second">
+          <div class="chart-head"><h2>Request traffic</h2><span>Last 60 seconds</span></div>
+          <div id="seconds" class="seconds"></div>
+          <div class="traffic-legend"><span>Successful <b id="success-count"></b></span><span class="failed-key">Failed <b id="failed-count"></b></span></div>
+        </section>
+
+        <section class="break" aria-label="Other failures">
+          <h2>Failure scenarios</h2>
+          <div id="break-buttons" class="break-buttons">
+            <button class="button" type="button" data-action="stopLeader"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 6l5 5 4-7 4 7 5-5-2 12H5zM6 21h12"/></svg>Stop leader</button>
+            <button class="button" type="button" data-action="isolateVoter"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 3l18 18M10 10l-6 6a3 3 0 0 0 4 4l4-4m2-12a4 4 0 0 1 6 6l-3 3M12 6l-1 1"/></svg>Isolate server</button>
+            <button class="button" type="button" data-action="delayLink"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 18a10 10 0 1 1 18 0M12 14l5-6M3 18h18"/></svg>Slow network</button>
+            <button class="button" type="button" data-action="cpuPressure"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg>Stress CPU</button>
+            <button class="button" type="button" data-action="memoryPressure"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M2 6h20v11H2zM6 10v3m4-3v3m4-3v3m4-3v3M6 17v2m4-2v2m4-2v2m4-2v2"/></svg>Fill memory</button>
+            <button class="button" type="button" data-action="trafficSpike"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M13 2 4 14h7l-1 8 10-13h-8z"/></svg>Traffic spike</button>
+          </div>
+        </section>
+      </div>
+      <p id="message" class="problem" role="alert"></p>
+
+      <section id="details" class="details" hidden>
+        <div>
+          <h2>Cluster</h2>
+          <dl id="facts"></dl>
+          <h2>Settings</h2>
+          <div class="settings">
+            <label>Requests per second <input id="traffic-rate" type="number" min="1" max="100" value="20" /></label>
+            <label>Seconds until repair <input id="fault-seconds" type="number" min="1" max="60" value="20" /></label>
+          </div>
+          <button id="download-run-btn" class="button" type="button">Download the measurements</button>
+        </div>
+        <div>
+          <h2>Response time</h2>
+          <div class="legend"><span class="p50">Half are faster</span><span class="p95">95% are faster</span><span class="p99">99% are faster</span></div>
+          <div id="latency-chart"></div>
+          <h2>Requests per copy</h2>
+          <div id="replica-breakdown"></div>
+        </div>
+        <div>
+          <h2>Events</h2>
+          <ul id="timeline-list"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

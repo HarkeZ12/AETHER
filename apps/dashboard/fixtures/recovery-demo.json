@@ -1,0 +1,104 @@
+{
+  "snapshot": {
+    "streamId": "s-demo",
+    "cursor": 106,
+    "at": "2026-12-25T12:00:10Z",
+    "leader": 2,
+    "term": 5,
+    "quorum": true,
+    "generation": 8,
+    "clusterId": "lab-01",
+    "workers": [
+      {
+        "workerId": "w1",
+        "voterId": 1,
+        "health": "stale",
+        "replicas": [],
+        "conflict": null
+      },
+      {
+        "workerId": "w2",
+        "voterId": 2,
+        "health": "ready",
+        "replicas": [
+          {
+            "replicaId": "p2",
+            "instanceId": "i2",
+            "state": "running",
+            "ready": true,
+            "hostPort": 22001,
+            "restarts": 0,
+            "lastExit": null
+          }
+        ],
+        "conflict": null
+      },
+      {
+        "workerId": "w3",
+        "voterId": 3,
+        "health": "ready",
+        "replicas": [
+          {
+            "replicaId": "p3",
+            "instanceId": "i3",
+            "state": "running",
+            "ready": true,
+            "hostPort": 22001,
+            "restarts": 0,
+            "lastExit": null
+          }
+        ],
+        "conflict": null
+      }
+    ],
+    "services": [
+      {
+        "id": "tickets",
+        "desired": 2,
+        "running": 2,
+        "ready": 2,
+        "placements": [
+          {
+            "slot": "tickets-1",
+            "serviceId": "tickets",
+            "workerId": "w3",
+            "replicaId": "p3"
+          },
+          {
+            "slot": "tickets-2",
+            "serviceId": "tickets",
+            "workerId": "w2",
+            "replicaId": "p2"
+          }
+        ]
+      }
+    ],
+    "runId": "r-demo",
+    "experimentId": "e-demo"
+  },
+  "run": {
+    "runId": "r-demo",
+    "state": "running",
+    "summary": null,
+    "samples": [
+      { "seq": 1, "elapsedMs": 1000, "success": 10, "errors": 0, "timeouts": 0, "throughput": 10, "p50Ms": 11, "p95Ms": 19, "p99Ms": 21, "skipped": 0, "byReplica": { "p1": 5, "p2": 5 }, "firstSuccessAt": "2026-12-25T12:00:00.040Z", "lastSuccessAt": "2026-12-25T12:00:00.940Z" },
+      { "seq": 2, "elapsedMs": 1000, "success": 10, "errors": 0, "timeouts": 0, "throughput": 10, "p50Ms": 12, "p95Ms": 20, "p99Ms": 22, "skipped": 0, "byReplica": { "p1": 5, "p2": 5 }, "firstSuccessAt": "2026-12-25T12:00:01.030Z", "lastSuccessAt": "2026-12-25T12:00:01.950Z" },
+      { "seq": 3, "elapsedMs": 1000, "success": 7, "errors": 2, "timeouts": 1, "throughput": 10, "p50Ms": 15, "p95Ms": 255, "p99Ms": 2000, "skipped": 0, "byReplica": { "p1": 1, "p2": 6, "unknown": 3 }, "firstSuccessAt": "2026-12-25T12:00:02.050Z", "lastSuccessAt": "2026-12-25T12:00:02.980Z" },
+      { "seq": 4, "elapsedMs": 1000, "success": 10, "errors": 0, "timeouts": 0, "throughput": 10, "p50Ms": 16, "p95Ms": 28, "p99Ms": 32, "skipped": 0, "byReplica": { "p2": 10 }, "firstSuccessAt": "2026-12-25T12:00:03.040Z", "lastSuccessAt": "2026-12-25T12:00:03.930Z" },
+      { "seq": 5, "elapsedMs": 1000, "success": 10, "errors": 0, "timeouts": 0, "throughput": 10, "p50Ms": 15, "p95Ms": 27, "p99Ms": 30, "skipped": 0, "byReplica": { "p2": 10 }, "firstSuccessAt": "2026-12-25T12:00:04.040Z", "lastSuccessAt": "2026-12-25T12:00:04.940Z" },
+      { "seq": 6, "elapsedMs": 1000, "success": 10, "errors": 0, "timeouts": 0, "throughput": 10, "p50Ms": 15, "p95Ms": 26, "p99Ms": 29, "skipped": 0, "byReplica": { "p2": 10 }, "firstSuccessAt": "2026-12-25T12:00:05.035Z", "lastSuccessAt": "2026-12-25T12:00:05.945Z" },
+      { "seq": 7, "elapsedMs": 1000, "success": 10, "errors": 0, "timeouts": 0, "throughput": 10, "p50Ms": 14, "p95Ms": 24, "p99Ms": 26, "skipped": 0, "byReplica": { "p2": 10 }, "firstSuccessAt": "2026-12-25T12:00:06.030Z", "lastSuccessAt": "2026-12-25T12:00:06.940Z" },
+      { "seq": 8, "elapsedMs": 1000, "success": 10, "errors": 0, "timeouts": 0, "throughput": 10, "p50Ms": 12, "p95Ms": 21, "p99Ms": 24, "skipped": 0, "byReplica": { "p2": 6, "p3": 4 }, "firstSuccessAt": "2026-12-25T12:00:07.025Z", "lastSuccessAt": "2026-12-25T12:00:07.930Z" },
+      { "seq": 9, "elapsedMs": 1000, "success": 10, "errors": 0, "timeouts": 0, "throughput": 10, "p50Ms": 11, "p95Ms": 19, "p99Ms": 22, "skipped": 0, "byReplica": { "p2": 5, "p3": 5 }, "firstSuccessAt": "2026-12-25T12:00:08.020Z", "lastSuccessAt": "2026-12-25T12:00:08.920Z" },
+      { "seq": 10, "elapsedMs": 1000, "success": 10, "errors": 0, "timeouts": 0, "throughput": 10, "p50Ms": 11, "p95Ms": 18, "p99Ms": 20, "skipped": 0, "byReplica": { "p2": 5, "p3": 5 }, "firstSuccessAt": "2026-12-25T12:00:09.020Z", "lastSuccessAt": "2026-12-25T12:00:09.920Z" }
+    ],
+    "timeline": [
+      { "seq": 101, "at": "2026-12-25T12:00:02.100Z", "type": "experiment.started", "target": "w1", "runId": "r-demo", "experimentId": "e-demo", "streamId": "s-demo" },
+      { "seq": 102, "at": "2026-12-25T12:00:02.380Z", "type": "route.removed", "target": "p1", "runId": "r-demo", "experimentId": "e-demo", "streamId": "s-demo" },
+      { "seq": 103, "at": "2026-12-25T12:00:06.200Z", "type": "worker.stale", "target": "w1", "runId": "r-demo", "experimentId": "e-demo", "streamId": "s-demo" },
+      { "seq": 104, "at": "2026-12-25T12:00:06.260Z", "type": "assignment.committed", "target": "w3", "runId": "r-demo", "experimentId": "e-demo", "streamId": "s-demo" },
+      { "seq": 105, "at": "2026-12-25T12:00:07.300Z", "type": "replica.ready", "target": "p3", "runId": "r-demo", "experimentId": "e-demo", "streamId": "s-demo" },
+      { "seq": 106, "at": "2026-12-25T12:00:07.450Z", "type": "route.added", "target": "p3", "runId": "r-demo", "experimentId": "e-demo", "streamId": "s-demo" }
+    ]
+  }
+}
