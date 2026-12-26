@@ -4,6 +4,10 @@ A small cloud platform built from scratch: its own containers, its own scheduler
 
 It starts containers without Docker, using Linux namespaces, OverlayFS and cgroups directly. Decisions are stored through [raft-kv](https://github.com/HarkeZ12/raft-kv), an earlier implementation of the Raft consensus algorithm. The Go code uses only the standard library.
 
+[![Server 2 loses power and a replacement starts on server 1](docs/media/failover.gif)](docs/media/failover.mp4)
+
+[Watch the full demo](docs/media/failover.mp4) (50 seconds, with sound).
+
 ## What it survives
 
 Each failure was repeated five times under 20 requests per second from a signed-in client, with a minute of normal load before and after. See [all results and how they were measured](docs/results/README.md).
