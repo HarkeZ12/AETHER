@@ -8,7 +8,7 @@ It starts containers without Docker, using Linux namespaces, OverlayFS and cgrou
 
 The full demo:
 
-https://github.com/user-attachments/assets/f8d9cc79-61ab-4f96-bfac-c11bef79fcdd
+https://github.com/user-attachments/assets/9695a70b-fc22-4073-baf7-979a78a74883
 
 ## What it survives
 
